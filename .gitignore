@@ -1,0 +1,44 @@
+# ---------- 系统与编辑器 ----------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+.springBeans
+.sts4-cache/
+
+# ---------- 前端（hs-web-merge） ----------
+node_modules/
+dist/
+hs-web-merge/html/
+.history/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.env.local
+.env.*.local
+*.local
+
+# ---------- 后端（hs-system） ----------
+target/
+*.class
+logs/
+*.log
+hs_err_pid*.log
+*.dat
+
+# ---------- 临时/缓存/产物 ----------
+.screenshots/
+.trae-html-share-packages/
+*.zip
+*.tmp
+*.swp
+*.swo

@@ -1,0 +1,248 @@
+//扫描图标
+.loader-radar {
+    position: relative;
+    width: 4em;
+    height: 4em;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid #0E5F76;
+    z-index: 1;
+    background-color: rgba(8, 61, 86, 0.2);
+    background-image: repeating-radial-gradient(transparent 0, transparent 0.39em, rgba(8, 61, 86, 0.5) 0.45em, rgba(8, 61, 86, 0.5) 0.5em), repeating-radial-gradient(transparent 0, transparent 0.39em, rgba(0, 0, 0, 0.25) 0.45em, rgba(0, 0, 0, 0.25) 0.5em);
+    background-position: 0px 0px, 1px 1px;
+    box-shadow: 0.25em 0.25em 0.25em rgba(0, 0, 0, 0.25), inset 0.25em 0.25em 0.25em rgba(0, 0, 0, 0.25);
+}
+
+#toggle:checked~#sect .loader-radar {
+    background-image: repeating-radial-gradient(transparent 0, transparent 0.39em, rgba(8, 61, 86, 0.5) 0.45em, rgba(8, 61, 86, 0.5) 0.5em), repeating-radial-gradient(transparent 0, transparent 0.39em, rgba(0, 0, 0, 0.25) 0.45em, rgba(0, 0, 0, 0.25) 0.5em);
+    background-position: 0px 0px, 1px 1px;
+    box-shadow: 0.25em 0.25em 0.25em rgba(0, 0, 0, 0.25), inset 0.25em 0.25em 0.25em rgba(0, 0, 0, 0.25);
+}
+
+.loader-radar:before,
+.loader-radar:after {
+    content: "";
+    position: absolute;
+    display: block;
+}
+
+.loader-radar:before {
+    z-index: 0;
+    width: 2.5em;
+    height: 2em;
+    top: 50%;
+    left: 50%;
+    transform-origin: left top;
+    border-left: 0.1em solid #19A6CF;
+    background-image: linear-gradient(to right, rgba(8, 61, 86, 0.75) 0%, transparent 85%);
+    -webkit-animation: radar 2s infinite linear;
+    animation: radar 2s infinite linear;
+}
+
+.loader-radar:after {
+    left: 62%;
+    top: 34%;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background-color: currentColor;
+    -webkit-animation: radarDotGlow 2s infinite linear, radarDotMove 15s infinite cubic-bezier(0.5, -0.35, 0.5, 1.35);
+    animation: radarDotGlow 2s infinite linear, radarDotMove 15s infinite cubic-bezier(0.5, -0.35, 0.5, 1.35);
+}
+
+@-webkit-keyframes radar {
+    to {
+        transform: rotate(359deg);
+    }
+}
+
+@keyframes radar {
+    to {
+        transform: rotate(359deg);
+    }
+}
+
+@-webkit-keyframes radarDotGlow {
+
+    0%,
+    59.9%,
+    87%,
+    100% {
+        color: rgba(25, 166, 207, 0.33);
+        box-shadow: 0 0 0.1em 0.05em currentColor;
+    }
+
+    62% {
+        color: #19a6cf;
+        box-shadow: 0 0 0.1em 0.1em currentColor;
+    }
+}
+
+@keyframes radarDotGlow {
+
+    0%,
+    59.9%,
+    87%,
+    100% {
+        color: rgba(25, 166, 207, 0.33);
+        box-shadow: 0 0 0.1em 0.05em currentColor;
+    }
+
+    62% {
+        color: #19a6cf;
+        box-shadow: 0 0 0.1em 0.1em currentColor;
+    }
+}
+
+@-webkit-keyframes radarDotMove {
+    0% {
+        top: 0%;
+        left: 85%;
+    }
+
+    40% {
+        top: 30%;
+        left: 70%;
+    }
+
+    100% {
+        top: 50%;
+        left: 50%;
+    }
+}
+
+@keyframes radarDotMove {
+    0% {
+        top: 0%;
+        left: 85%;
+    }
+
+    40% {
+        top: 30%;
+        left: 70%;
+    }
+
+    100% {
+        top: 50%;
+        left: 50%;
+    }
+}
+
+
+//加载图标
+/**===== nest3 =====*/
+#nest3 {
+    display: block;
+    height: 180px;
+    width: 180px;
+    margin: -25px 0 0 -25px;
+    border: 5px solid transparent;
+    border-top-color: #00F7FF;
+    box-shadow: 0 0 10px #00F7FF;
+    border-radius: 50%;
+    -webkit-animation: spin9 1.5s ease infinite;
+    animation: spin9 1.5s ease infinite;
+}
+
+#nest3:before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    bottom: 20px;
+    left: 20px;
+    border: 5px solid transparent;
+    border-radius: 50%;
+    border-top-color: #00F7FF;
+    box-shadow: 0 0 10px #00F7FF;
+    -webkit-animation: spin9_x 1s linear infinite;
+    animation: spin9_x 1s linear infinite;
+}
+
+#nest3:after {
+    content: "";
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    bottom: 40px;
+    left: 40px;
+    border: 5px solid transparent;
+    border-radius: 50%;
+    border-top-color: #00F7FF;
+    box-shadow: 0 0 10px #00F7FF;
+    -webkit-animation: spin9 1.5s linear infinite;
+    animation: spin9 1.5s linear infinite;
+}
+
+@-webkit-keyframes spin9 {
+    from {
+        -webkit-transform: rotate(0deg);
+    }
+
+    to {
+        -webkit-transform: rotate(359deg);
+    }
+}
+
+@keyframes spin9 {
+    from {
+        -webkit-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+
+    to {
+        -webkit-transform: rotate(359deg);
+        transform: rotate(359deg);
+    }
+}
+
+@-webkit-keyframes spin9_x {
+    0% {
+        -webkit-transform: rotateX(0deg);
+    }
+
+    100% {
+        -webkit-transform: rotateX(360deg);
+    }
+}
+
+@keyframes spin9_x {
+    0% {
+        -webkit-transform: rotateX(0deg);
+        transform: rotateX(0deg);
+    }
+
+    100% {
+        -webkit-transform: rotateX(360deg);
+        transform: rotateX(360deg);
+    }
+}
+
+/** END of nest3 */
+
+
+//cpu底座图标
+@property --per {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 0%;
+}
+
+.z-transform {
+    position: relative;
+    margin: auto;
+    width: 100%;
+    height: 100%;;
+    border-radius: 100%;
+    transform-style: preserve-3d;
+    // transform: perspective(100%);
+}
+
+.z-transform::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("@/assets/images/dizuo.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}

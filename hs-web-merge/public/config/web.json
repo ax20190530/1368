@@ -1,0 +1,8 @@
+{
+  "socketIp": "",
+  "mapAddressIp": "192.168.1.252",
+  "baseUrlWs": "ws://192.168.1.140:7178",
+  "socketPort": "8088",
+  "isShowCWideDots": false,
+  "timeout": 5000
+}

@@ -1,0 +1,51 @@
+{
+  "name": "hs-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "vue-cli-service serve",
+    "build": "vue-cli-service build"
+  },
+  "dependencies": {
+    "@antv/g6": "^4.8.24",
+    "@element-plus/icons-vue": "^2.3.1",
+    "@tinymce/tinymce-vue": "^5.1.1",
+    "@turf/turf": "^6.5.0",
+    "axios": "^1.6.2",
+    "bootstrap-icons": "^1.11.3",
+    "browser-image-compression": "^2.0.2",
+    "colormap": "^2.3.2",
+    "dayjs": "^1.11.10",
+    "default-passive-events": "^2.0.0",
+    "echarts": "^5.4.3",
+    "element-plus": "^2.8.6",
+    "intro.js": "^7.2.0",
+    "js-md5": "^0.8.3",
+    "leaflet": "^1.9.4",
+    "ol": "^9.1.0",
+    "ol-layerswitcher": "^4.1.1",
+    "ol-popup": "^5.1.0",
+    "sortablejs": "^1.15.1",
+    "svg-sprite-loader": "^6.0.11",
+    "svgo-loader": "^4.0.0",
+    "tinymce": "^7.2.0",
+    "vue": "^3.2.13",
+    "vue-router": "^4.0.3",
+    "vue-virtual-scroller": "^2.0.0-beta.8",
+    "vuex": "^4.0.0",
+    "wavesurfer.js": "^7.7.11"
+  },
+  "devDependencies": {
+    "@vue/cli-plugin-router": "~5.0.0",
+    "@vue/cli-plugin-vuex": "~5.0.0",
+    "@vue/cli-service": "~5.0.0",
+    "sass": "^1.32.7",
+    "sass-loader": "^12.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ]
+}

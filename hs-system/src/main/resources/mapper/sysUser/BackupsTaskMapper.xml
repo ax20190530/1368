@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hssystem.mapper.sysUser.BackupsTaskMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.hssystem.model.sysUser.BackupsTask">
+        <id column="id" property="id" />
+        <result column="name" property="name" />
+        <result column="status" property="status" />
+        <result column="task_begin_time" property="taskBeginTime" />
+        <result column="task_end_time" property="taskEndTime" />
+        <result column="creat_time" property="creatTime" />
+        <result column="delete_flag" property="deleteFlag" />
+        <result column="database_name" property="databaseName" />
+    </resultMap>
+
+    <resultMap id="schemaTableInfoVO" type="com.hssystem.vo.SchemaTableInfoVO">
+        <result column="tableName" property="tableName" />
+        <result column="tableComment" property="tableComment" />
+    </resultMap>
+
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, name, status, task_begin_time, task_end_time, creat_time, delete_flag, database_name
+    </sql>
+
+    <select id="selectTable" resultMap="schemaTableInfoVO">
+        SELECT TABLE_NAME AS tableName ,TABLE_COMMENT AS tableComment
+        FROM information_schema.TABLES
+        <where>
+            TABLE_SCHEMA = #{schemaName}
+            <if test="tableList != null">
+                and TABLE_NAME in (
+                <foreach collection="tableList" item="item" separator=",">
+                    #{item}
+                </foreach>
+                )
+            </if>
+        </where>
+    </select>
+
+    <select id="selectStreamResultHandler" resultType="map"  fetchSize="-2147483648">
+        select * from ${tableName}
+        <where>
+            <if test="taskBeginTime != null">
+                and create_time >= #{taskBeginTime}
+            </if>
+            <if test="taskEndTime != null">
+                and create_time &lt;= #{taskEndTime}
+            </if>
+        </where>
+    </select>
+
+    <update id="updateStatusById">
+        update sys_user.backups_task set status = #{status} where id = #{id}
+    </update>
+
+</mapper>

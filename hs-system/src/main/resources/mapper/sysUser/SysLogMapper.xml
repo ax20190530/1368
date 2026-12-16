@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hssystem.mapper.sysUser.SysLogMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.hssystem.model.sysUser.SysLog">
+        <id column="id" property="id" />
+        <result column="create_time" property="createTime" />
+        <result column="modular" property="modular" />
+        <result column="level" property="level" />
+        <result column="message" property="message" />
+        <result column="exception" property="exception" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, create_time, modular, level, message, exception
+    </sql>
+
+    <select id="selectStreamResultHandler" resultMap="BaseResultMap" fetchSize="-2147483648">
+        select o.id, o.create_time, o.modular, o.level, o.message, o.exception from sys_user.sys_log o
+    </select>
+
+</mapper>

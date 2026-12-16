@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hssystem.mapper.bganAttack.TaskMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.hssystem.model.bganAttack.Task">
+        <id column="id" property="id" />
+        <result column="name" property="name" />
+        <result column="owner" property="owner" />
+        <result column="create_time" property="createTime" />
+        <result column="exec_time" property="execTime" />
+        <result column="finish_time" property="finishTime" />
+        <result column="status" property="status" />
+        <result column="delete_flag" property="deleteFlag" />
+        <result column="exec_mode" property="execMode" />
+        <result column="working_mode" property="workingMode" />
+        <result column="task_type_id" property="taskTypeId" />
+        <result column="sid" property="sid" />
+        <result column="tx_power" property="txPower" />
+        <result column="IMSI" property="imsi" />
+        <result column="ue_class" property="ueClass" />
+        <result column="iai_version" property="iaiVersion" />
+        <result column="private_key" property="privateKey" />
+        <result column="s_longitude" property="sLongitude" />
+        <result column="s_latitude" property="sLatitude" />
+        <result column="m_longitude" property="mLongitude" />
+        <result column="m_latitude" property="mLatitude" />
+        <result column="IMEISV" property="imeisv" />
+        <result column="tbcnid" property="tbcnid" />
+        <result column="l_up_freq" property="lUpFreq" />
+        <result column="l_down_freq" property="lDownFreq" />
+        <result column="bear_type" property="bearType" />
+        <result column="uw_type" property="uwType" />
+        <result column="uw_encode_type" property="uwEncodeType" />
+        <result column="duration" property="duration" />
+        <result column="slot_number" property="slotNumber" />
+        <result column="caller_number" property="callerNumber" />
+        <result column="called_number" property="calledNumber" />
+        <result column="sms_content" property="smsContent" />
+        <result column="ip" property="ip" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, name, owner, create_time, exec_time, finish_time, status, delete_flag, exec_mode, working_mode, task_type_id, sid, tx_power, IMSI, ue_class, iai_version, private_key,  s_longitude, s_latitude,m_longitude, m_latitude, IMEISV, tbcnid, l_up_freq, l_down_freq, bear_type, uw_type, uw_encode_type, duration, slot_number, caller_number, called_number, sms_content, ip
+    </sql>
+
+
+	<select id="selectTaskIdByWeaponTaskIdList" resultType="string">
+		select task_id
+		from task
+		where 1=1 and weapon_task_id = #{weaponTaskId}
+	</select>
+
+</mapper>

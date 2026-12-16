@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hssystem.mapper.bgan.SpotBeamConfMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.hssystem.model.bgan.SpotBeamConf">
+        <id column="id" property="id" />
+        <result column="satellite_id" property="satelliteId" />
+        <result column="system_type" property="systemType" />
+        <result column="altitude" property="altitude" />
+        <result column="longitude" property="longitude" />
+        <result column="latitude" property="latitude" />
+        <result column="source_type" property="sourceType" />
+        <result column="narrow_spot_beam_id" property="narrowSpotBeamId" />
+        <result column="regional_spot_beam_id" property="regionalSpotBeamId" />
+        <result column="update_time" property="updateTime" />
+        <result column="create_time" property="createTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, satellite_id, system_type, altitude, longitude, latitude, source_type, narrow_spot_beam_id, regional_spot_beam_id, update_time, create_time
+    </sql>
+
+</mapper>

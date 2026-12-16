@@ -1,0 +1,125 @@
+package com.hssystem;
+
+import com.baomidou.mybatisplus.core.toolkit.StringPool;
+import com.baomidou.mybatisplus.generator.AutoGenerator;
+import com.baomidou.mybatisplus.generator.InjectionConfig;
+import com.baomidou.mybatisplus.generator.config.*;
+import com.baomidou.mybatisplus.generator.config.po.TableInfo;
+import com.baomidou.mybatisplus.generator.config.rules.NamingStrategy;
+import com.hssystem.common.constant.Constants;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.hssystem.utils.ConvertUtils.camelToSnake;
+
+/**
+ * 类 名: GenertorMain
+ * 描 述: 逆向工程
+ * <p>
+ * 历 史: (版本) 作者 时间 注释
+ */
+
+public class GeneratorMain {
+
+    private static String absolutePath = "D:\\IdeaProjects\\hs-system\\src\\main\\java"; // 绝对路径(生成代码放置位置 - 你自己的)
+    private static String packageName= "com.hssystem"; // 包名
+    private static String tableName = "attack_channel"; // 生成的表名称|  生成多张表代码,输入格式为"t1,t2,t3"(逗号分隔); 需要生成所有表代码,这里设置为空; 单表,输入指定表名 "
+    private static String dataName = "bganAttack";//数库名称（小驼峰式）
+
+    // 注: tinyInt1isBit=false这个不加的话, 如果你的数据库字段类型为tinyint(1)转成java实体类字段会变成boolean,而不是int
+    private static String jdbcUrl = "jdbc:mysql://192.168.1.95:3306/"+ camelToSnake(dataName) +"?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8";
+    private static String jdbcDriverName = "com.mysql.cj.jdbc.Driver";
+//    private static String jdbcDriverName = "org.postgresql.Driver";
+    private static String jdbcRoot = "root";
+    private static String jdbcPassWord = "123456";
+
+    // other
+    private static String author = "xxxx"; // 作者名称
+    private static String modelName= "model"; // 实体类所在文件夹名称(根据个人习惯)
+    private static String daoName= "mapper"; // mapper接口所在文件夹名称(根据个人习惯)
+
+    /**
+     * <p>
+     * 读取控制台内容
+     * </p>
+     */
+    public static void main(String[] args) {
+
+        // 代码生成器
+        AutoGenerator mpg = new AutoGenerator();
+
+        // 全局配置
+        GlobalConfig gc = new GlobalConfig();
+        gc.setOutputDir(absolutePath);
+        gc.setAuthor(author);
+        gc.setOpen(false);
+        gc.setBaseResultMap(true); // mapper.xml生成resultMap
+        gc.setBaseColumnList(true); // mapper.xml 生成 ColumnList
+        gc.setSwagger2(true); // 实体属性 Swagger2 注解
+        gc.setFileOverride(false); // 新生成文件是否覆盖已有文件
+        gc.setEnableCache(false); // 是否开启二级缓存
+        gc.setServiceName("%sService");  // 设置生成的service接口的名字的首字母是否为I
+        mpg.setGlobalConfig(gc);
+
+        // 数据源配置
+        DataSourceConfig dsc = new DataSourceConfig();
+        dsc.setUrl(jdbcUrl);
+        dsc.setDriverName(jdbcDriverName);
+        dsc.setUsername(jdbcRoot);
+        dsc.setPassword(jdbcPassWord);
+        mpg.setDataSource(dsc);
+
+        String controllerPath = "controller." + dataName;
+
+        // 包配置
+        PackageConfig pc = new PackageConfig();
+        pc.setController(controllerPath);
+        pc.setParent(packageName);
+        pc.setMapper(daoName + "." + dataName);
+        pc.setEntity(modelName + "." + dataName);
+        pc.setService("service." + dataName);
+        pc.setServiceImpl("service." + dataName + ".impl");
+        mpg.setPackageInfo(pc);
+
+        // 自定义配置
+        InjectionConfig cfg = new InjectionConfig() {
+            @Override
+            public void initMap() {
+            }
+        };
+
+//        String templatePath = "/templates/mapper.xml.ftl"; // 如果模板引擎是 freemarker
+        String templatePath = "/templates/mapper.xml.vm"; // 如果模板引擎是 velocity
+
+        // 自定义输出配置
+        List<FileOutConfig> focList = new ArrayList<>();
+        // 自定义配置会被优先输出
+        focList.add(new FileOutConfig(templatePath) {
+            @Override
+            public String outputFile(TableInfo tableInfo) {
+                String replace = packageName.replace(".", "\\");
+                // 自定义输出文件名 ， 如果你 Entity 设置了前后缀、此处注意 xml 的名称会跟着发生变化！！
+                return absolutePath + Constants.DIVISION + replace+  "/mapper/" + tableInfo.getEntityName() + "Mapper" + StringPool.DOT_XML;
+            }
+        });
+        cfg.setFileOutConfigList(focList);
+        mpg.setCfg(cfg);
+
+        // 配置模板
+        TemplateConfig templateConfig = new TemplateConfig();
+        templateConfig.setXml(null);
+        mpg.setTemplate(templateConfig);
+
+        // 策略配置
+        StrategyConfig strategy = new StrategyConfig();
+        strategy.setNaming(NamingStrategy.underline_to_camel);
+        strategy.setColumnNaming(NamingStrategy.underline_to_camel);
+        strategy.setRestControllerStyle(true);
+        strategy.setInclude(tableName.split(","));
+        strategy.setControllerMappingHyphenStyle(true);
+        mpg.setStrategy(strategy);
+        mpg.execute();
+    }
+
+}

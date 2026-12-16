@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hssystem.mapper.bgan.SatelliteMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.hssystem.model.bgan.Satellite">
+        <id column="id" property="id" />
+        <result column="satellite_id" property="satelliteId" />
+        <result column="file_no" property="fileNo" />
+        <result column="receive_freq" property="receiveFreq" />
+        <result column="location" property="location" />
+        <result column="last_time" property="lastTime" />
+        <result column="create_time" property="createTime" />
+        <result column="system_type" property="systemType" />
+        <result column="primary_freq" property="primaryFreq" />
+        <result column="alternate_freq" property="alternateFreq" />
+        <result column="reserver" property="reserver" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, satellite_id, file_no, receive_freq, location, last_time, create_time, system_type, primary_freq, alternate_freq, reserver
+    </sql>
+
+</mapper>

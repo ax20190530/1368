@@ -1,0 +1,164 @@
+{
+  "0": {
+    "bearName": "R20T05Q",
+    "beamType": 1,
+    "beamName": "Regional",
+    "beamLabel": "区域波束"
+  },
+  "1":{
+    "bearName": "R20T1Q",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "2": {
+    "bearName": "R20T1X",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "3":{
+    "bearName": "R20T2Q",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "4": {
+    "bearName": "R20T2X",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "5":{
+    "bearName": "R20T45Q",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "6": {
+    "bearName": "R20T45X",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "7":{
+    "bearName": "R5T1X",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "8": {
+    "bearName": "R5T2Q",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "9":{
+    "bearName": "R5T2X",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "10": {
+    "bearName": "R5T45Q",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "11":{
+    "bearName": "R5T45X",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "12": {
+    "bearName": "F80T025Q",
+    "beamType": 0,
+    "beamName": "Global",
+    "beamLabel": "全球波束"
+  },
+  "13":{
+    "bearName": "F80T1Q",
+    "beamType": 1,
+    "beamName": "Regional",
+    "beamLabel": "区域波束"
+  },
+  "14": {
+    "bearName": "F80T1X",
+    "beamType": 1,
+    "beamName": "Regional",
+    "beamLabel": "区域波束"
+  },
+  "15":{
+    "bearName": "F80T45X",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "16": {
+    "bearName": "F80T1Q1B",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "17":{
+    "bearName": "R80T05Q",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "18": {
+    "bearName": "R80T1Q",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "32":{
+    "bearName": "F80T25X4",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "33": {
+    "bearName": "F80T25X16",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "34":{
+    "bearName": "F80T25X32",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "35": {
+    "bearName": "F80T25X64",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "36":{
+    "bearName": "F80T5X4",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "37": {
+    "bearName": "F80T5X16",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "38":{
+    "bearName": "F80T5X32",
+    "beamType": 2,
+    "beamName": "Narrow",
+    "beamLabel": "窄点波束"
+  },
+  "39": {
+    "bearName": "FR80T5X64",
+    "beamType":2,
+    "beaNamee":"Narrow",
+    "beamLabel":"窄点波束"
+  }
+}

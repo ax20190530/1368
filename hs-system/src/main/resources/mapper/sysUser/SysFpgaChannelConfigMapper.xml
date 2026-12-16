@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hssystem.mapper.sysUser.SysFpgaChannelConfigMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.hssystem.model.sysUser.SysFpgaChannelConfig">
+        <id column="id" property="id" />
+        <result column="name" property="name" />
+        <result column="is_use" property="isUse" />
+        <result column="fpga_process_info" property="fpgaProcessInfo" />
+        <result column="create_time" property="createTime" />
+        <result column="create_user" property="createUser" />
+        <result column="delete_flag" property="deleteFlag" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, name, zip_url, is_use, config_value, create_time, create_user, delete_flag
+    </sql>
+
+    <update id="setIsUseFalse">
+        UPDATE `sys_fpga_channel_config` SET `is_use` = 0 WHERE is_use = 1
+    </update>
+
+    <update id="setIsUseTrueById">
+        UPDATE
+            sys_fpga_channel_config
+        SET is_use = (id = #{id})
+    </update>
+
+</mapper>

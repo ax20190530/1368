@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hssystem.mapper.bgan.SimCardInfoMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.hssystem.model.bgan.SimCardInfo">
+        <id column="imsi" property="imsi" />
+        <result column="apn_addr" property="apnAddr" />
+        <result column="need_login" property="needLogin" />
+        <result column="apn_account" property="apnAccount" />
+        <result column="apn_password" property="apnPassword" />
+        <result column="b_user_id" property="bUserId" />
+        <result column="satellite_id" property="satelliteId" />
+        <result column="spot_beam_id" property="spotBeamId" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+
+    <resultMap id="imsiBUserVO" type="com.hssystem.vo.bgan.ImsiBUserVO">
+        <result column="imsi" property="imsi" />
+        <result column="b_user_id" property="bUserId" />
+        <result column="name" property="bUserName" />
+        <result column="country" property="bUserCountry" />
+        <result column="description" property="bUserDescription" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        imsi, apn_addr, need_login, apn_account, apn_password, b_user_id, satellite_id, spot_beam_id, update_time
+    </sql>
+
+    <select id="selectImsiGroupImsi" resultType="string">
+        select imsi
+        from sim_card_info
+        group by imsi
+    </select>
+
+    <select id="selectImsiAndBUser" resultMap="imsiBUserVO">
+        SELECT o.imsi,o.b_user_id,bui.`name`,bui.`country`,bui.`description`
+        FROM sim_card_info o
+        LEFT JOIN b_user_info bui on o.b_user_id = bui.id
+        WHERE o.b_user_id != '';
+    </select>
+
+    <select id="bUserIdListByImsiList" resultType="int">
+        SELECT b_user_id
+        FROM sim_card_info
+        <where>
+            <if test="imsiList != null and imsiList.size > 0">
+                and imsi in (
+                <foreach collection="imsiList" item="item" index="item" separator=",">
+                    #{item}
+                </foreach>
+                )
+            </if>
+        </where>
+    </select>
+
+</mapper>

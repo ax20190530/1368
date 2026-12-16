@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hssystem.mapper.bgan.RdiIsdnMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.hssystem.model.bgan.RdiIsdn">
+        <id column="id" property="id" />
+        <result column="file_no" property="fileNo" />
+        <result column="satellite_id" property="satelliteId" />
+        <result column="system_type" property="systemType" />
+        <result column="mode_no" property="modeNo" />
+        <result column="l_down_freq" property="lDownFreq" />
+        <result column="l_up_freq" property="lUpFreq" />
+        <result column="c_down_freq" property="cDownFreq" />
+        <result column="c_polarity" property="cPolarity" />
+        <result column="register_ref" property="registerRef" />
+        <result column="signal_bcnid" property="signalBcnid" />
+        <result column="signal_tbcnid" property="signalTbcnid" />
+        <result column="user_bcnid" property="userBcnid" />
+        <result column="user_tbcnid" property="userTbcnid" />
+        <result column="spot_beam_id" property="spotBeamId" />
+        <result column="service_type" property="serviceType" />
+        <result column="service_code" property="serviceCode" />
+        <result column="call_direction" property="callDirection" />
+        <result column="ue_class_id" property="ueClassId" />
+        <result column="ciphering_flag" property="cipheringFlag" />
+        <result column="imsi" property="imsi" />
+        <result column="ptmsi" property="ptmsi" />
+        <result column="tmsi" property="tmsi" />
+        <result column="imei" property="imei" />
+        <result column="imeisv" property="imeisv" />
+        <result column="caller_number" property="callerNumber" />
+        <result column="called_number" property="calledNumber" />
+        <result column="importance_level" property="importanceLevel" />
+        <result column="start_time" property="startTime" />
+        <result column="pdp_address" property="pdpAddress" />
+        <result column="pdcp_header_comp" property="pdcpHeaderComp" />
+        <result column="longitude" property="longitude" />
+        <result column="latitude" property="latitude" />
+        <result column="fwd_file_path" property="fwdFilePath" />
+        <result column="ret_file_path" property="retFilePath" />
+        <result column="end_time" property="endTime" />
+        <result column="call_end_way" property="callEndWay" />
+        <result column="process_time" property="processTime" />
+        <result column="process_file_name" property="processFileName" />
+        <result column="process_file_path" property="processFilePath" />
+        <result column="read_flag" property="readFlag" />
+        <result column="read_user_id" property="readUserId" />
+        <result column="read_time" property="readTime" />
+        <result column="process_content_size" property="processContentSize" />
+        <result column="create_time" property="createTime" />
+        <result column="file_type" property="fileType" />
+        <result column="voice_duration" property="voiceDuration" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, file_id, satellite_id, system_type, mode_no, l_down_freq, l_up_freq, c_down_freq, c_polarity, register_ref, signal_bcnid, signal_tbcnid, user_bcnid, user_tbcnid, spot_beam_id, service_type, service_code, call_direction, ue_class_id, ciphering_flag, imsi, ptmsi, tmsi, imei, imeisv, caller_number, called_number, importance_level, start_time, pdp_address, pdcp_header_comp, longitude, latitude, fwd_file_path, ret_file_path, end_time, call_end_way, process_time, process_file_name, process_file_path, read_flag, read_user_id, read_time, process_content_size, create_time, file_type, voice_duration
+    </sql>
+
+</mapper>

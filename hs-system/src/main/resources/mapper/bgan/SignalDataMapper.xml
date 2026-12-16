@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hssystem.mapper.bgan.SignalDataMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.hssystem.model.bgan.SignalData">
+        <id column="id" property="id" />
+        <result column="satellite_id" property="satelliteId" />
+        <result column="system_type" property="systemType" />
+        <result column="modem_no" property="modemNo" />
+        <result column="serialnum" property="serialnum" />
+        <result column="start_time" property="startTime" />
+        <result column="l_down_freq" property="lDownFreq" />
+        <result column="l_up_freq" property="lUpFreq" />
+        <result column="c_down_freq" property="cDownFreq" />
+        <result column="cpolarity" property="cpolarity" />
+        <result column="signal_type" property="signalType" />
+        <result column="signal_name" property="signalName" />
+        <result column="cn_domain_Id" property="cnDomainId" />
+        <result column="public_key_index" property="publicKeyIndex" />
+        <result column="public_key" property="publicKey" />
+        <result column="register_ref" property="registerRef" />
+        <result column="signal_bcnid" property="signalBcnid" />
+        <result column="signal_tbcnid" property="signalTbcnid" />
+        <result column="user_bcnid" property="userBcnid" />
+        <result column="user_tbcnid" property="userTbcnid" />
+        <result column="spot_beam_id" property="spotBeamId" />
+        <result column="new_signal_tbcnid" property="newSignalTbcnid" />
+        <result column="signal_direction" property="signalDirection" />
+        <result column="new_fwd_freq" property="newFwdFreq" />
+        <result column="new_fwd_bear_type" property="newFwdBearType" />
+        <result column="new_ret_bear_type" property="newRetBearType" />
+        <result column="new_spot_beam_type" property="newSpotBeamType" />
+        <result column="new_spot_beam_id" property="newSpotBeamId" />
+        <result column="call_direction" property="callDirection" />
+        <result column="ue_class" property="ueClass" />
+        <result column="register_cause" property="registerCause" />
+        <result column="cipher_flag" property="cipherFlag" />
+        <result column="imsi" property="imsi" />
+        <result column="PTMSI" property="ptmsi" />
+        <result column="TMSI" property="tmsi" />
+        <result column="IMEI" property="imei" />
+        <result column="IMEISV" property="imeisv" />
+        <result column="LAI" property="lai" />
+        <result column="RAI" property="rai" />
+        <result column="cs_call_type" property="csCallType" />
+        <result column="caller_number" property="callerNumber" />
+        <result column="called_number" property="calledNumber" />
+        <result column="caller_sub_addr" property="callerSubAddr" />
+        <result column="called_sub_addr" property="calledSubAddr" />
+        <result column="pdp_address" property="pdpAddress" />
+        <result column="pdcp_header_comp" property="pdcpHeaderComp" />
+        <result column="longitude" property="longitude" />
+        <result column="latitude" property="latitude" />
+        <result column="importance_level" property="importanceLevel" />
+        <result column="start_value" property="startValue" />
+        <result column="activation_time" property="activationTime" />
+        <result column="prot_init_num" property="protInitNum" />
+        <result column="integrity_prot_algo" property="integrityProtAlgo" />
+        <result column="ciphering_algo" property="cipheringAlgo" />
+        <result column="auth_para_rand" property="authParaRand" />
+        <result column="auth_para_autn" property="authParaAutn" />
+        <result column="cipher_key_sn" property="cipherKeySn" />
+        <result column="auth_resp_para" property="authRespPara" />
+        <result column="ciph_key_seq_num" property="ciphKeySeqNum" />
+        <result column="receive_num" property="receiveNum" />
+        <result column="read_flag" property="readFlag" />
+        <result column="read_user_id" property="readUserId" />
+        <result column="original_data" property="originalData" />
+        <result column="create_time" property="createTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, satellite_id, system_type, modem_no, serialnum, start_time, l_down_freq, l_up_freq, c_down_freq, cpolarity, signal_type, signal_name, cn_domain_Id, public_key_index, public_key, register_ref, signal_bcnid, signal_tbcnid, user_bcnid, user_tbcnid, spot_beam_id, new_signal_tbcnid, signal_direction, new_fwd_freq, new_fwd_bear_type, new_ret_bear_type, new_spot_beam_type, new_spot_beam_Id, call_direction, ue_class, register_cause, cipher_flag, imsi, PTMSI, TMSI, IMEI, IMEISV, LAI, RAI, cs_call_type, caller_number, called_number, caller_sub_addr, called_sub_addr, pdp_address, pdcp_header_comp, longitude, latitude, importance_level, start_value, activation_time, prot_init_num, integrity_prot_algo, ciphering_algo, auth_para_rand, auth_para_autn, cipher_key_sn, auth_resp_para, ciph_key_seq_num, receive_num, read_flag, read_user_id, original_data, create_time
+    </sql>
+
+    <select id="selectImsiList" resultType="string">
+        SELECT imsi
+        FROM signal_data
+        <where>
+            AND imsi != ''
+            <if test="queryDTO.beginTime != null">
+                AND start_time >= #{queryDTO.beginTime}
+            </if>
+            <if test="queryDTO.endTime != null">
+                AND start_time &lt;= #{queryDTO.endTime}
+            </if>
+        </where>
+        GROUP BY imsi
+    </select>
+
+    <select id="selectSpotBeamIdList" resultType="int">
+        SELECT spot_beam_id
+        FROM signal_data
+        <where>
+            AND spot_beam_id != ''
+            <if test="queryDTO.beginTime != null">
+                AND start_time >= #{queryDTO.beginTime}
+            </if>
+            <if test="queryDTO.endTime != null">
+                AND start_time &lt;= #{queryDTO.endTime}
+            </if>
+        </where>
+        GROUP BY spot_beam_id
+    </select>
+
+</mapper>

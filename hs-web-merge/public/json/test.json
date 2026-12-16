@@ -1,0 +1,165 @@
+[
+    {
+        "id": 1,
+        "name": "态势感知",
+        "details": null,
+        "subPermissions": [
+            {
+                "id": 5,
+                "name": "信号态势",
+                "details": null,
+                "subPermissions": []
+            },
+            {
+                "id": 6,
+                "name": "信令态势",
+                "details": null,
+                "subPermissions": []
+            },
+            {
+                "id": 7,
+                "name": "全网态势",
+                "details": null,
+                "subPermissions": []
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "name": "行动控制",
+        "details": null,
+        "subPermissions": [
+            {
+                "id": 8,
+                "name": "生成发射",
+                "details": null,
+                "subPermissions": []
+            },
+            {
+                "id": 9,
+                "name": "严控管理",
+                "details": null,
+                "subPermissions": []
+            },
+            {
+                "id": 10,
+                "name": "训练评估",
+                "details": null,
+                "subPermissions": []
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "name": "综合阅报",
+        "details": null,
+        "subPermissions": [
+            {
+                "id": 11,
+                "name": "历史信令",
+                "details": null,
+                "subPermissions": []
+            },
+            {
+                "id": 12,
+                "name": "历史报文",
+                "details": null,
+                "subPermissions": []
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "name": "运维运控",
+        "details": null,
+        "subPermissions": [
+            {
+                "id": 13,
+                "name": "系统管理",
+                "details": null,
+                "subPermissions": [
+                    {
+                        "id": 19,
+                        "name": "用户管理",
+                        "details": null,
+                        "subPermissions": []
+                    },
+                    {
+                        "id": 20,
+                        "name": "角色管理",
+                        "details": null,
+                        "subPermissions": []
+                    },
+                    {
+                        "id": 21,
+                        "name": "操作日志",
+                        "details": null,
+                        "subPermissions": []
+                    }
+                ]
+            },
+            {
+                "id": 14,
+                "name": "设备管理",
+                "details": null,
+                "subPermissions": [
+                    {
+                        "id": 22,
+                        "name": "参数配置",
+                        "details": null,
+                        "subPermissions": []
+                    },
+                    {
+                        "id": 23,
+                        "name": "状态监控",
+                        "details": null,
+                        "subPermissions": []
+                    },
+                    {
+                        "id": 24,
+                        "name": "功能测试",
+                        "details": null,
+                        "subPermissions": []
+                    },
+                    {
+                        "id": 26,
+                        "name": "数据管理",
+                        "details": null,
+                        "subPermissions": []
+                    }
+                ]
+            },
+            {
+                "id": 15,
+                "name": "帮助",
+                "details": null,
+                "subPermissions": [
+                    {
+                        "id": 16,
+                        "name": "设备组成",
+                        "details": null,
+                        "subPermissions": []
+                    },
+                    {
+                        "id": 17,
+                        "name": "设备的工作模式",
+                        "details": null,
+                        "subPermissions": []
+                    },
+                    {
+                        "id": 18,
+                        "name": "使用说明",
+                        "details": null,
+                        "subPermissions": []
+                    },
+                    {
+                        "id": 25,
+                        "name": "新增修改",
+                        "details": null,
+                        "subPermissions": []
+                    }
+                ]
+            }
+        ]
+    }
+]

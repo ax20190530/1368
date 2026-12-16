@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hssystem.mapper.bgan.SpotBeamMapMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.hssystem.model.bgan.SpotBeamMap">
+        <id column="file_no" property="fileNo" />
+        <result column="id" property="id" />
+        <result column="create_time" property="createTime" />
+        <result column="rec_spot_beam_id" property="recSpotBeamId" />
+        <result column="last_time" property="lastTime" />
+        <result column="satellite_id" property="satelliteId" />
+        <result column="system_type" property="systemType" />
+        <result column="receive_req" property="receiveReq" />
+        <result column="beam_type" property="beamType" />
+        <result column="spot_beam_map_version" property="spotBeamMapVersion" />
+        <result column="spot_beam_num" property="spotBeamNum" />
+        <result column="points_num" property="pointsNum" />
+        <result column="spot_beam_id" property="spotBeamId" />
+        <result column="lat" property="lat" />
+        <result column="lon" property="lon" />
+        <result column="point_no" property="pointNo" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, file_no, create_time,rec_spot_beam_id, last_time, satellite_id, system_type, receive_req, beam_type, spot_beam_map_version, spot_beam_num, points_num, spot_beam_id, lat, lon, point_no
+    </sql>
+
+</mapper>

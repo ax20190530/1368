@@ -1,0 +1,66 @@
+{
+  "1": {
+    "svgName": "attack-front",
+    "label": "前向链路信号"
+  },
+  "2": {
+    "svgName": "attack-rebellion",
+    "label": "返向载荷信号"
+  },
+  "3": {
+    "svgName": null,
+    "label": "返向链路信号"
+  },
+  "4": {
+    "svgName": null,
+    "label": "软卫星系统初始化"
+  },
+  "5": {
+    "svgName": "attack-register",
+    "label": "注册"
+  },
+  "6": {
+    "svgName": "attack-text",
+    "label": "短信"
+  },
+  "7": {
+    "svgName": "attack-phone",
+    "label": "电话"
+  },
+  "8": {
+    "svgName": "attack-online",
+    "label": "上网"
+  },
+  "9": {
+    "svgName": null,
+    "label": "位置更新"
+  },
+  "10": {
+    "svgName": "attack-disconnect",
+    "label": "通信干扰"
+  },
+  "11": {
+    "svgName": null,
+    "label": "短信干扰"
+  },
+  "12": {
+    "svgName": null,
+    "label": "电话干扰"
+  },
+  "13": {
+    "svgName": null,
+    "label": "上网干扰"
+  },
+  "14": {
+    "svgName": "attack-reconnoitre",
+    "label": "侦察"
+  },
+  "15": {
+    "svgName": "attack-disconnect",
+    "label": "在线干扰"
+  },
+  "16": {
+    "svgName": "shijian",
+    "label": "待机干扰"
+  }
+}

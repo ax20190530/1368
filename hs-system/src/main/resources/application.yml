@@ -1,0 +1,176 @@
+# 项目相关配置
+hssystem:
+  # 名称
+  name: hssystem
+  version: 1.0
+  # 模拟数据（控守通道 / 实时信令 / 实时报文 / 目标态势）
+  mock:
+    enabled: true
+
+# 开发环境配置
+server:
+  # 服务端口
+  port: 8088
+  servlet:
+    # 项目contextPath
+    context-path: /
+  tomcat:
+    # tomcat的URI编码
+    uri-encoding: UTF-8
+    # tomcat最大线程数，默认为200
+    max-threads: 800
+    # Tomcat启动初始化的线程数，默认值25
+    min-spare-threads: 30
+
+# 日志配置
+logging:
+  config: classpath:logback.xml
+  level:
+    com.hssystem: info
+    org.springframework: warn
+
+# Spring配置
+spring:
+  main:
+    allow-circular-references: true
+  kafka:
+    bootstrap-servers: 127.0.0.1:9092
+    listener:
+      auto-startup: true
+      missing-topics-fatal: false
+    producer:
+      batch-size: 16384 #批量大小
+      acks: -1 #应答级别:多少个分区副本备份完成时向生产者发送ack确认(可选0、1、all/-1)
+      retries: 10 # 消息发送重试次数
+      buffer-memory: 33554432
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        linger:
+          ms: 2000 #提交延迟
+    consumer-common:
+      group-id: BgConsumer #默认的消费组ID
+      enable-auto-commit: true #是否自动提交offset
+      auto-commit-interval: 100 #提交offset延时
+      auto-offset-reset: latest
+      max-poll-records: 500 #单次拉取消息的最大条数
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        session:
+          timeout:
+            ms: 120000 # 消费会话超时时间
+        request:
+          timeout:
+            ms: 18000 # 消费请求的超时时间
+    consumer-signal:
+      group-id: SignalGroup #默认的消费组ID
+      enable-auto-commit: true #是否自动提交offset
+      auto-commit-interval: 100 #提交offset延时
+      auto-offset-reset: latest
+      max-poll-records: 500 #单次拉取消息的最大条数
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        session:
+          timeout:
+            ms: 120000 # 消费会话超时时间
+        request:
+          timeout:
+            ms: 18000 # 消费请求的超时时间
+
+  redis:
+    host: 127.0.0.1
+    port: 6379
+
+  datasource:
+    dynamic:
+      #设置默认的数据源或者数据源组,默认值即为master
+      primary: bgan
+      datasource:
+        bgan:
+          url: jdbc:mysql://localhost:3306/1368_bgan?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&rewriteBatchedStatements=true
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          username: root
+          password: 123456
+        bgan-attack:
+          url: jdbc:mysql://localhost:3306/1368_bgan_attack?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&rewriteBatchedStatements=true
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          username: root
+          password: 123456
+        sys-user:
+          url: jdbc:mysql://localhost:3306/1368_sys_user?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&rewriteBatchedStatements=true
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          username: root
+          password: 123456
+
+  # 模板引擎
+  thymeleaf:
+    mode: HTML
+    encoding: utf-8
+    # 禁用缓存
+    cache: false
+  # 资源信息
+  messages:
+    # 国际化资源文件路径
+    basename: i18n/messages
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+  # 文件上传
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+  minio:
+    # 内网上传的链接
+    url: http://127.0.0.1:9000/
+    # bucket name
+    bucket: bgan-system
+    # 外网访问的链接
+    readUrl: http://127.0.0.1:9000
+    # accessKey
+    accessKey: admin
+    # secretKey
+    secretKey: admin123
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+knife4j:
+  enable: true
+  setting:
+    enableDocumentManage: true
+
+aes:
+  key: 0123456789abcdef0123456789abcdef
+  iv: abcdef1234567890
+
+upload:
+  location: /tmp/hs-system-test
+  maxFileSize: 10240KB
+  maxRequestSize: 102400KB
+  backupTable: sys_log,operator_log,ip,ip_session,sms,speech,signal_data,attack_runner,task,attack_signal_data
+  backupFileUrl: /tmp/hs-system-test/backup
+
+local-service:
+  weaponTaskManagerPath: /home/kylin/soft/weaponTaskManager/
+  weaponTaskManagerJar: weapon_task_manager-1.0-SNAPSHOT.jar
+  bganDataRestorePath: /home/kylin/soft/bgan-data-restore/
+  bganDataRestoreJar: bgan-data-restore-1.0-SNAPSHOT.jar
+
+# 接收到的FFT相关数据参数
+fft:
+  # 中心频点
+  center-freq: 1538500000
+  # 带宽
+  bandwidth: 60480000
+  # 样点数
+  sample-num: 32768
+
+# TCP相关配置
+tcp:
+  # 接收数据
+  receive:
+    # 服务端端口号
+    tcp-service-port: 19091

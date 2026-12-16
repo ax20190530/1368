@@ -1,0 +1,26 @@
+[
+  {
+    "bearType": 13,
+    "channelNum": 8,
+    "frequency": 1,
+    "startChannelNo": 1
+  },
+  {
+    "bearType": 15,
+    "channelNum": 23,
+    "frequency": 2,
+    "startChannelNo": 9
+  },
+  {
+    "bearType": 0,
+    "channelNum": 16,
+    "frequency": 3,
+    "startChannelNo": 32
+  },
+  {
+    "bearType": 1,
+    "channelNum": 16,
+    "frequency": 4,
+    "startChannelNo": 48
+  }
+]

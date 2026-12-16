@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hssystem.mapper.bganAttack.AttackSignalDataMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.hssystem.model.bganAttack.AttackSignalData">
+        <id column="id" property="id" />
+        <result column="task_id" property="taskId" />
+        <result column="signal_type" property="signalType" />
+        <result column="signal_name" property="signalName" />
+        <result column="bcnid" property="bcnid" />
+        <result column="tbcnid" property="tbcnid" />
+        <result column="imsi" property="imsi" />
+        <result column="imei" property="imei" />
+        <result column="imeisv" property="imeisv" />
+        <result column="ptmsi" property="ptmsi" />
+        <result column="tmsi" property="tmsi" />
+        <result column="direction" property="direction" />
+        <result column="operator" property="operator" />
+        <result column="spot_beam_type" property="spotBeamType" />
+        <result column="spot_beam_id" property="spotBeamId" />
+        <result column="freq" property="freq" />
+        <result column="channel_no" property="channelNo" />
+        <result column="bear_type" property="bearType" />
+        <result column="uw_type" property="uwType" />
+        <result column="uw_encode_type" property="uwEncodeType" />
+        <result column="sid" property="sid" />
+        <result column="slot_number" property="slotNumber" />
+        <result column="gain" property="gain" />
+        <result column="time" property="time" />
+        <result column="ns" property="ns" />
+        <result column="nr" property="nr" />
+        <result column="data_len" property="dataLen" />
+        <result column="data" property="data" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, task_id, signal_type, signal_name, bcnid, tbcnid, imsi, imei, imeisv, ptmsi, tmsi, direction, operator, spot_beam_type, spot_beam_id, freq, channel_no, bear_type, uw_type, uw_encode_type, sid, slot_number, gain, time, ns, nr, data_len, data
+    </sql>
+
+</mapper>

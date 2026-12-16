@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hssystem.mapper.bganAttack.AttackTargetInfoMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.hssystem.model.bganAttack.AttackTargetInfo">
+        <id column="id" property="id" />
+        <result column="target_name" property="targetName" />
+        <result column="important_level" property="importantLevel" />
+        <result column="IMSI" property="imsi" />
+        <result column="PTMSI" property="ptmsi" />
+        <result column="TMSI" property="tmsi" />
+        <result column="IMEI" property="imei" />
+        <result column="IMEISV" property="imeisv" />
+        <result column="ue_type" property="ueType" />
+        <result column="telephone_number" property="telephoneNumber" />
+        <result column="ip_address" property="ipAddress" />
+        <result column="tbcnid" property="tbcnid" />
+        <result column="private_key_ki" property="privateKeyKi" />
+        <result column="private_key_opc" property="privateKeyOpc" />
+        <result column="private_key_ck" property="privateKeyCk" />
+        <result column="description" property="description" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, target_name, important_level, IMSI, PTMSI, TMSI, IMEI, IMEISV, ue_type, telephone_number, ip_address, tbcnid, private_key_ki, private_key_opc, private_key_ck, description
+    </sql>
+
+</mapper>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FPGA>
+    <version>0.0.1</version>
+    <details>测试版本</details>
+    <channels>
+        <channel>
+            <type>Global</type>
+            <label>全球波束</label>
+            <count>2</count>
+         </channel>
+         <channel>
+            <type>FwdRegion</type>
+             <label>前向区域</label>
+            <count>12</count>
+         </channel>
+         <channel>
+            <type>FwdNarrow</type>
+             <label>前向窄点</label>
+            <count>32</count>
+         </channel>
+         <channel>
+            <type>RetRegion</type>
+             <label>反向区域</label>
+            <count>4</count>
+         </channel>
+         <channel>
+            <type>RetNarrow</type>
+             <label>反向窄点</label>
+            <count>8</count>
+         </channel>
+         <channel>
+            <type>RetSBB</type>
+             <label>反向SBB</label>
+            <count>3</count>
+         </channel>
+         <channel>
+            <type>RetHDR</type>
+             <label>反向HDR</label>
+            <count>3</count>
+         </channel>
+         <channel>
+            <type>FFT</type>
+             <label>频谱分析</label>
+            <count>2</count>
+         </channel>
+    </channels>
+</FPGA>

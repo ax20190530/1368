@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hssystem.mapper.bganAttack.ConfigMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.hssystem.model.bganAttack.Config">
+        <id column="id" property="id" />
+        <result column="DA_number" property="daNumber" />
+        <result column="TX_power" property="txPower" />
+        <result column="SID" property="sid" />
+        <result column="working_mode" property="workingMode" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, DA_number, TX_power, SID, working_mode, update_time
+    </sql>
+
+</mapper>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hssystem.mapper.bgan.TargetPositionMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.hssystem.model.bgan.TargetPosition">
+        <id column="file_no" property="fileNo" />
+        <result column="id" property="id" />
+        <result column="satellite_id" property="satelliteId" />
+        <result column="system_type" property="systemType" />
+        <result column="mode_no" property="modeNo" />
+        <result column="l_up_freq" property="lUpFreq" />
+        <result column="c_down_freq" property="cDownFreq" />
+        <result column="c_polarity" property="cPolarity" />
+        <result column="register_ref" property="registerRef" />
+        <result column="signal_bcnid" property="signalBcnid" />
+        <result column="signal_temp_bcnid" property="signalTempBcnid" />
+        <result column="spot_beam_id" property="spotBeamId" />
+        <result column="ue_class_id" property="ueClassId" />
+        <result column="ciphering_flag" property="cipheringFlag" />
+        <result column="imsi" property="imsi" />
+        <result column="ptmsi" property="ptmsi" />
+        <result column="tmsi" property="tmsi" />
+        <result column="imei" property="imei" />
+        <result column="imeisv" property="imeisv" />
+        <result column="importance_level" property="importanceLevel" />
+        <result column="publich_key_index" property="publichKeyIndex" />
+        <result column="gps_data_len" property="gpsDataLen" />
+        <result column="gps_data" property="gpsData" />
+        <result column="gps_time" property="gpsTime" />
+        <result column="start_time" property="startTime" />
+        <result column="longitude" property="longitude" />
+        <result column="latitude" property="latitude" />
+        <result column="file_path" property="filePath" />
+        <result column="create_time" property="createTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, file_no, satellite_id, system_type, mode_no, l_up_freq, c_down_freq, c_polarity, register_ref, signal_bcnid, signal_temp_bcnid, spot_beam_id, ue_class_id, ciphering_flag, imsi, ptmsi, tmsi, imei, imeisv, importance_level, publich_key_index, gps_data_len, gps_data, gps_time, start_time, longitude, latitude, file_path, create_time
+    </sql>
+
+</mapper>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hssystem.mapper.bgan.BDeviceInfoMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.hssystem.model.bgan.BDeviceInfo">
+        <id column="imei" property="imei" />
+        <result column="imeisv" property="imeisv" />
+        <result column="ue_class" property="ueClass" />
+        <result column="cipher_flag" property="cipherFlag" />
+        <result column="b_user_id" property="bUserId" />
+        <result column="satellite_id" property="satelliteId" />
+        <result column="spot_beam_id" property="spotBeamId" />
+        <result column="iai_version" property="iaiVersion" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+
+    <resultMap id="imeiBUserVO" type="com.hssystem.vo.bgan.ImeiBUserVO">
+        <result column="imei" property="imei" />
+        <result column="imeisv" property="imeisv" />
+        <result column="b_user_id" property="bUserId" />
+        <result column="name" property="bUserName" />
+        <result column="country" property="bUserCountry" />
+        <result column="description" property="bUserDescription" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        imei, imeisv, ue_class, cipher_flag, b_user_id, satellite_id, spot_beam_id, iai_version, update_time
+    </sql>
+
+    <select id="selectDeviceGroupDevice" resultType="string">
+        select imei
+        from b_device_info
+        group by imei
+    </select>
+
+    <select id="selectImeiAndBUser" resultMap="imeiBUserVO">
+        SELECT
+            o.imei,
+            o.imeisv,
+            o.b_user_id,
+            bui.`name`,
+            bui.`country`,
+            bui.`description`
+        FROM
+            b_device_info o
+        LEFT JOIN b_user_info bui ON o.b_user_id = bui.id
+        WHERE o.b_user_id != ''
+    </select>
+
+    <select id="bUserIdListByImeiList" resultType="int">
+        SELECT b_user_id
+        FROM b_device_info
+        <where>
+            <if test="imeiList != null and imeiList.size > 0">
+                and imei in (
+                <foreach collection="imeiList" item="imei" index="imei" separator=",">
+                    #{imei}
+                </foreach>
+                )
+            </if>
+        </where>
+    </select>
+
+
+
+</mapper>

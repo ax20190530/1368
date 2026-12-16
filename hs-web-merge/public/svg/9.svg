@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- 由 Microsoft Visio, SVG Export 生成 9.svg 页-1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events"
+		xmlns:v="http://schemas.microsoft.com/visio/2003/SVGExtensions/" width="2.52431in" height="1.38523in"
+		viewBox="0 0 181.75 99.7368" xml:space="preserve" color-interpolation-filters="sRGB" class="st2">
+	<v:documentProperties v:langID="1033" v:metric="true" v:viewMarkup="false"/>
+
+	<style type="text/css">
+	<![CDATA[
+		.st1 {fill:#88b0f5;stroke:#323232;stroke-linecap:round;stroke-linejoin:round;stroke-width:1}
+		.st2 {fill:none;fill-rule:evenodd;font-size:12px;overflow:visible;stroke-linecap:square;stroke-miterlimit:3}
+	]]>
+	</style>
+
+	<g v:mID="0" v:index="1" v:groupContext="foregroundPage">
+		<title>页-1</title>
+		<v:pageProperties v:drawingScale="1" v:pageScale="1" v:drawingUnits="29" v:shadowOffsetX="9" v:shadowOffsetY="-9"/>
+		<g id="shape547-1" v:mID="547" v:groupContext="shape" transform="translate(0.5,-0.5)">
+			<title>工作表.547</title>
+			<rect x="0" y="74.6398" width="180.75" height="25.097" class="st1"/>
+		</g>
+		<g id="shape556-3" v:mID="556" v:groupContext="shape" transform="translate(12.8235,-25.9272)">
+			<title>工作表.556</title>
+			<path d="M0 99.74 A76.0463 76.0463 0 0 1 151.99 99.74 L0 99.74 Z" class="st1"/>
+		</g>
+	</g>
+</svg>

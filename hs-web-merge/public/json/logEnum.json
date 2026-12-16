@@ -1,0 +1,254 @@
+{
+  "systemLog": {
+    "modular": [
+      {
+        "name": "FPGA",
+        "code": 1
+      },
+      {
+        "name": "信令解析",
+        "code": 2
+      },
+      {
+        "name": "运维运控",
+        "code": 3
+      },
+      {
+        "name": "装填瞄准",
+        "code": 4
+      },
+      {
+        "name": "显控管理",
+        "code": 5
+      },
+      {
+        "name": "信令还原",
+        "code": 6
+      },
+      {
+        "name": "评估管理",
+        "code": 7
+      }
+    ],
+    "level": [
+      {
+        "name": "INFO",
+        "code": "INFO"
+      },
+      {
+        "name": "ERROR",
+        "code": "ERROR"
+      },
+      {
+        "name": "DEBUG",
+        "code": "DEBUG"
+      },
+      {
+        "name": "WARN",
+        "code": "WARN"
+      }
+    ]
+  },
+  "userLog": {
+    "taskTypeId": [
+      {
+        "name": "前向载荷信号",
+        "code": 1
+      },
+      {
+        "name": "返向载荷信号",
+        "code": 2
+      },
+      {
+        "name": "返向链路信号",
+        "code": 3
+      },
+      {
+        "name": "软卫星系统初始化",
+        "code": 4
+      },
+      {
+        "name": "注册",
+        "code": 5
+      },
+      {
+        "name": "短信",
+        "code": 6
+      },
+      {
+        "name": "电话",
+        "code": 7
+      },
+      {
+        "name": "上网",
+        "code": 8
+      },
+      {
+        "name": "位置更新",
+        "code": 9
+      },
+      {
+        "name": "通信干扰",
+        "code": 10
+      },
+      {
+        "name": "短信干扰",
+        "code": 11
+      },
+      {
+        "name": "电话干扰",
+        "code": 12
+      },
+      {
+        "name": "上网干扰",
+        "code": 13
+      }
+    ],
+    "modularId": [
+      {
+        "code": 1,
+        "name": "态势感知"
+      },
+      {
+        "code": 2,
+        "name": "行动控制"
+      },
+      {
+        "code": 3,
+        "name": "综合阅报"
+      },
+      {
+        "code": 4,
+        "name": "运维运控"
+      },
+      {
+        "code": 5,
+        "name": "信号态势"
+      },
+      {
+        "code": 6,
+        "name": "信令态势"
+      },
+      {
+        "code": 7,
+        "name": "全网态势"
+      },
+      {
+        "code": 8,
+        "name": "生成发射"
+      },
+      {
+        "code": 9,
+        "name": "严控管理"
+      },
+      {
+        "code": 10,
+        "name": "训练评估"
+      },
+      {
+        "code": 11,
+        "name": "历史信令"
+      },
+      {
+        "code": 12,
+        "name": "历史报文"
+      },
+      {
+        "code": 13,
+        "name": "系统管理"
+      },
+      {
+        "code": 14,
+        "name": "设备管理"
+      },
+      {
+        "code": 15,
+        "name": "帮助"
+      },
+      {
+        "code": 16,
+        "name": "设备组成"
+      },
+      {
+        "code": 17,
+        "name": "设备的工作模式"
+      },
+      {
+        "code": 18,
+        "name": "使用说明"
+      },
+      {
+        "code": 19,
+        "name": "用户管理"
+      },
+      {
+        "code": 20,
+        "name": "角色管理"
+      },
+      {
+        "code": 21,
+        "name": "操作日志"
+      },
+      {
+        "code": 22,
+        "name": "参数配置"
+      },
+      {
+        "code": 23,
+        "name": "状态监控"
+      },
+      {
+        "code": 24,
+        "name": "功能测试"
+      },
+      {
+        "code": 25,
+        "name": "新增修改"
+      },
+      {
+        "code": 26,
+        "name": "数据管理"
+      },
+      {
+        "code": 27,
+        "name": "密钥管理"
+      },
+      {
+        "code": 28,
+        "name": "目标管理"
+      },
+      {
+        "code": 29,
+        "name": "侦察行动"
+      }
+    ],
+    "status": [
+      {
+        "name": "成功",
+        "code": 200
+      },
+      {
+        "name": "失败",
+        "code": 500
+      }
+    ],
+    "working_mode": [
+      {
+        "name": "返向链路信号生成模式",
+        "code": 1
+      },
+      {
+        "name": "系统信号生成模式",
+        "code": 2
+      },
+      {
+        "name": "终端信号生成模式",
+        "code": 3
+      },
+      {
+        "name": "侦察模式",
+        "code": 0
+      }
+    ]
+  }
+}

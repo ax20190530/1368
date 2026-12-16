@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hssystem.mapper.bgan.BUserInfoMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.hssystem.model.bgan.BUserInfo">
+        <id column="id" property="id" />
+        <result column="name" property="name" />
+        <result column="description" property="description" />
+        <result column="country" property="country" />
+        <result column="create_user_name" property="createUserName" />
+        <result column="create_user_id" property="createUserId" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+        <result column="important_level" property="importantLevel" />
+        <result column="country" property="country" />
+    </resultMap>
+
+    <resultMap id="bUserInfoVO" extends="BaseResultMap" type="com.hssystem.vo.bgan.BUserInfoVO">
+        <collection property="imsiList" ofType="string" column="id=id" select="selectImsiByUserId"/>
+        <collection property="imeiList" ofType="string" column="id=id" select="selectImeiByUserId"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        o.id, o.name, o.country,o.description, o.create_user_name,o.create_user_id, o.create_time, o.update_time, o.important_level
+    </sql>
+
+
+    <select id="page" resultMap="bUserInfoVO">
+        SELECT <include refid="Base_Column_List"/>
+        FROM b_user_info o
+        <where>
+            <if test="queryDTO.name != null and queryDTO.name != ''">
+                and o.name like CONCAT('%',#{queryDTO.name},'%')
+            </if>
+            <if test="queryDTO.country != null and queryDTO.country != ''">
+                and o.country like CONCAT('%',#{queryDTO.country},'%')
+            </if>
+            <if test="queryDTO.description != null and queryDTO.description != ''">
+                and o.description like CONCAT('%',#{queryDTO.description},'%')
+            </if>
+            <if test="queryDTO.importantLevel != null">
+                and o.important_level = #{queryDTO.importantLevel}
+            </if>
+            <if test="queryDTO.bUserIdList != null and queryDTO.bUserIdList.size > 0">
+                and o.id in (
+                <foreach collection="queryDTO.bUserIdList" item="item" index="item" separator=",">
+                    #{item}
+                </foreach>
+                )
+            </if>
+        </where>
+        ORDER BY o.create_time DESC
+    </select>
+
+    <select id="selectImeiByUserId" resultType="string">
+        select bdi.imei
+        from b_device_info bdi
+        where bdi.b_user_id = #{id}
+    </select>
+
+    <select id="selectImsiByUserId" resultType="string">
+        select sci.imsi
+        from sim_card_info sci
+        where sci.b_user_id = #{id}
+    </select>
+
+</mapper>
