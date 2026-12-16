@@ -35,6 +35,9 @@ logs/
 hs_err_pid*.log
 *.dat
 
+# ---------- 数据库全量备份（体积超 GitHub 限制，不入库） ----------
+/1368_*.sql
+
 # ---------- 临时/缓存/产物 ----------
 .screenshots/
 .trae-html-share-packages/
